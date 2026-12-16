@@ -80,7 +80,7 @@ namespace Cartomatic.Utils.Email
                     logger?.Invoke(
                         $"{actionId} :: Failed to send emails to {recipient}; Time taken in seconds: {new TimeSpan(DateTime.Now.Ticks - now).TotalSeconds}");
                     logger?.Invoke(
-                        $"Sender details - host: {emailAccount.SmtpHost}, port: {emailAccount.SmtpPort}, sender: {emailAccount.Sender}, user: {emailAccount.User}, pass: {emailAccount.Pass}, ssl: {emailAccount.Ssl}");
+                        $"Sender details - host: {emailAccount.SmtpHost}, port: {emailAccount.SmtpPort}, sender: {emailAccount.Sender}, user: {emailAccount.User}, pass: ***, ssl: {emailAccount.Ssl}");
 
                     var e = ex;
                     var tab = string.Empty;
