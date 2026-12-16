@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Cartomatic.Utils;
+﻿using Cartomatic.Utils;
 using Cartomatic.Utils.Ftp;
 using Microsoft.Extensions.Configuration;
 using Serilog;
@@ -28,9 +23,9 @@ namespace Cartomatic
 
         private readonly string _tmpDir;
 
-        public FtpBackupSynchronizer()
+        public FtpBackupSynchronizer(IConfiguration cfg)
         {
-            _cfg = Cartomatic.Utils.NetCoreConfig.GetNetCoreConfig("appsettings.dev");
+            _cfg = cfg;
             _ftpBaseSettings = _cfg.GetSection("FtpCfg").Get<FtpRequestSettings>();
 
             _tmpDir = _cfg.GetSection("Tmp").Get<string>().SolvePath();
