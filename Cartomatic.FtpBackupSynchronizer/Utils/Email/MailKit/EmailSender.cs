@@ -1,5 +1,6 @@
 ﻿using MimeKit;
 using MimeKit.Text;
+using SendRequest = MailKit.SendRequest;
 using SmtpClient = MailKit.Net.Smtp.SmtpClient;
 
 namespace Cartomatic.Utils.Email.MailKit
@@ -56,7 +57,7 @@ namespace Cartomatic.Utils.Email.MailKit
 
                         emailClient.Authenticate(emailAccount.User, emailAccount.Pass);
 
-                        emailClient.Send(msg);
+                        emailClient.Send(new SendRequest(msg));
 
                         emailClient.Disconnect(true);
                     }
